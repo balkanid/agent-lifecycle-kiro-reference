@@ -499,3 +499,17 @@ class ApprovalParsingTests(unittest.TestCase):
         self.assertEqual(api.approval_outcome("unapproved", None), "denied")
         self.assertIsNone(api.approval_outcome("pending_approval", None))
         self.assertEqual(api.approval_outcome(None, "approved"), "approved")
+
+    def test_public_api_enum_members(self):
+        import balkanid_api as api
+        self.assertEqual(api.approval_outcome("COMPLETED", "APPROVED"), "approved")
+        self.assertEqual(api.approval_outcome("COMPLETED", "DENIED"), "denied")
+        self.assertEqual(api.approval_outcome("COMPLETED", "CONSENT_DENIED"), "denied")
+        self.assertEqual(api.approval_outcome("PENDING", "PARTIALLY_APPROVED"), "approved")
+        self.assertIsNone(api.approval_outcome("PENDING", "PENDING"))
+        self.assertIsNone(api.approval_outcome("AWAITING_CONSENT", "AWAITING_CONSENT"))
+        self.assertIsNone(api.approval_outcome("PROCESSING", None))
+        self.assertIsNone(api.provisioning_outcome("PROVISIONING_PENDING"))
+        self.assertEqual(api.provisioning_outcome("PROVISIONING_PARTIALLY_FAILED"), "failed")
+        self.assertEqual(api.provisioning_outcome("PROVISIONING_FAILED"), "failed")
+        self.assertEqual(api.provisioning_outcome("PROVISIONED"), "provisioned")

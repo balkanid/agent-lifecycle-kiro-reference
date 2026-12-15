@@ -77,8 +77,8 @@ class MockBalkanID:
                         {
                             "node": {
                                 "id": rid,
-                                "status": node["status"],
-                                "requestApprovalStatus": node["status"],
+                                "status": "PENDING" if node["status"] == "pending" else "COMPLETED",
+                                "requestApprovalStatus": node["status"].upper(),
                                 "requestProvisioningStatus": None,
                                 "requestType": node["requestType"],
                                 "metadata": node.get("metadata", {}),

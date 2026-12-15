@@ -240,7 +240,6 @@ def sensitive_check(agent: str, reg: dict, decision: guardrails.Decision, event:
         "duration": decision.duration_seconds,
         "payload": {
             "entity": {
-                "provisioningOption": "app",
                 "integrationId": integration_id,
                 "entity": identity_id,
                 "scimPayload": {"grants": [decision.grant], "revokes": []},
