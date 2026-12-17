@@ -54,7 +54,6 @@ def build_input(agent: str, owner: str, integration_id: str) -> dict:
         "reason": f"Dedicated scoped identity for Kiro agent {agent} instead of developer credentials",
         "payload": {
             "entity": {
-                "provisioningOption": "app",
                 "integrationId": integration_id,
                 "sourceType": "aws service role",
                 "name": role_name,
